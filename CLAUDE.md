@@ -9,11 +9,12 @@
 
 Update this list as files are added.
 
-All files are at the top level.
+Files are at the top level, except the fonts.
 
 - `index.html`: the page and all lesson text
 - `styles.css`: layout and the colours for both themes
 - `script.js`: theme button, switching between sections, and the quiz
+- `fonts/`: copies of the two fonts, with their licences
 - `CLAUDE.md`: this file
 
 The slide deck is not kept in the repository.
@@ -56,6 +57,14 @@ Students use the Previous and Next links, or the lessons menu to jump to any sec
 - Fix problems and have the user check the content.
 
 Not planned: logins, saved scores, slide uploads. Ask before adding them.
+
+## Design
+
+The chosen look is "Study cards": calm and friendly, with rounded cards on a soft green page.
+
+- Fonts: Lexend for headings, menus, and buttons; Atkinson Hyperlegible for text.
+- Colours are set once per theme at the top of `styles.css`. Use those names instead of new colour values.
+- In each lesson, the first paragraph sits on the page and the rest goes in cards. The purple highlight is for the key takeaway and chosen quiz answers.
 
 ## Rules for Claude
 

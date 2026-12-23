@@ -38,6 +38,10 @@ const menuLinks = menu.querySelectorAll("a");
 const previousLink = document.getElementById("previous");
 const nextLink = document.getElementById("next");
 
+// One small marker per section, showing how far along the course you are.
+const markers = sections.map(() => document.createElement("span"));
+document.getElementById("markers").append(...markers);
+
 function headingOf(section) {
   return section.querySelector("h2");
 }
@@ -58,6 +62,9 @@ function showCurrentSection() {
 
   sections.forEach((section) => {
     section.hidden = section !== current;
+  });
+  markers.forEach((marker, position) => {
+    marker.classList.toggle("current", position === index);
   });
   menuLinks.forEach((link) => {
     if (link.hash === `#${current.id}`) {
@@ -95,6 +102,7 @@ document.getElementById("pager").hidden = false;
 // Nothing is saved or sent: the score only exists on the page.
 const quizForm = document.getElementById("quiz-form");
 const questions = [...quizForm.querySelectorAll("fieldset")];
+const quizScore = document.getElementById("quiz-score");
 const quizMessage = document.getElementById("quiz-message");
 const checkButton = document.getElementById("check-button");
 const tryAgainButton = document.getElementById("try-again-button");
@@ -110,6 +118,7 @@ function showQuizAsMarked(marked) {
       input.disabled = marked;
     });
   });
+  quizScore.hidden = !marked;
   checkButton.hidden = marked;
   tryAgainButton.hidden = !marked;
 }
@@ -131,11 +140,14 @@ quizForm.addEventListener("submit", (event) => {
     if (correct) {
       score += 1;
     }
+    question.querySelector(".feedback").classList.toggle("correct", correct);
     question.querySelector(".result").textContent = correct ? "Correct." : "Not quite.";
   });
   showQuizAsMarked(true);
-  quizMessage.textContent = `You scored ${score} out of ${questions.length}. Read the explanation under each question.`;
-  quizMessage.focus();
+  quizMessage.textContent = "";
+  quizScore.textContent = `You scored ${score} out of ${questions.length}. Read the explanation under each question.`;
+  // Go back to the top of the quiz so students can read down from their score.
+  quizScore.focus();
 });
 
 // The browser clears the chosen answers itself when the form is reset.

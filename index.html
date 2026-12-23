@@ -32,257 +32,385 @@
         </ul>
       </nav>
     </details>
+    <div id="markers" aria-hidden="true"></div>
   </header>
 
   <main>
     <section id="introduction">
       <h2>Introduction</h2>
-      <p>This mini-course helps you revise B2 and B3. Each lesson is short and covers one idea. By the end, you should be able to explain in your own words:</p>
-      <ul>
-        <li>how to tell UART, I2C and SPI apart</li>
-        <li>what six common flowchart symbols mean</li>
-        <li>how black box, white box and grey box testing differ</li>
-        <li>how to work out how long a battery will last</li>
-      </ul>
-      <p>Use the Next and Previous links to go through the lessons in order, or open the lessons menu to jump to any one.</p>
+      <p class="lead">This mini-course helps you revise B2 and B3. Each lesson is short and covers one idea. By the end, you should be able to explain in your own words:</p>
+      <div class="card">
+        <ul>
+          <li>how to tell UART, I2C and SPI apart</li>
+          <li>what six common flowchart symbols mean</li>
+          <li>how black box, white box and grey box testing differ</li>
+          <li>how to work out how long a battery will last</li>
+        </ul>
+        <p>Use the Next and Previous links to go through the lessons in order, or open the lessons menu to jump to any one.</p>
+      </div>
     </section>
 
     <section id="interface-protocols">
       <h2>Lesson 1: Interface protocols</h2>
-      <p>An interface protocol is a set of rules that lets two electronic parts send data to each other. You can recognise each of these three by its wires and its timing.</p>
-      <ul>
-        <li><strong>UART</strong> is asynchronous, which means there is no shared clock signal to keep both sides in step. You can configure its speed, and both sides must be set to the same one.</li>
-        <li><strong>I2C</strong> uses only two bus lines: SDA for data and SCL for the clock. Each line needs a pull-up resistor, which keeps the line at a high voltage when nothing is using it.</li>
-        <li><strong>SPI</strong> uses four lines: MISO and MOSI carry data in each direction, CS chooses which device to talk to, and SCLK is the clock.</li>
-      </ul>
-      <p><strong>Everyday example:</strong> UART is like two friends who agree beforehand how fast to speak. I2C and SPI are like singers following the same drumbeat: the clock.</p>
-      <p class="takeaway"><strong>Key takeaway:</strong> No shared clock means UART, two lines means I2C, and four lines means SPI.</p>
+      <p class="lead">An interface protocol is a set of rules that lets two electronic parts send data to each other. You can recognise each of these three by its wires and its timing.</p>
+      <div class="card">
+        <ul>
+          <li><strong>UART</strong> is asynchronous, which means there is no shared clock signal to keep both sides in step. You can configure its speed, and both sides must be set to the same one.</li>
+          <li><strong>I2C</strong> uses only two bus lines: SDA for data and SCL for the clock. Each line needs a pull-up resistor, which keeps the line at a high voltage when nothing is using it.</li>
+          <li><strong>SPI</strong> uses four lines: MISO and MOSI carry data in each direction, CS chooses which device to talk to, and SCLK is the clock.</li>
+        </ul>
+      </div>
+      <div class="card-row">
+        <div class="card">
+          <h3>Everyday example</h3>
+          <p>UART is like two friends who agree beforehand how fast to speak. I2C and SPI are like singers following the same drumbeat: the clock.</p>
+        </div>
+        <div class="card takeaway">
+          <h3>Key takeaway</h3>
+          <p>No shared clock means UART, two lines means I2C, and four lines means SPI.</p>
+        </div>
+      </div>
     </section>
 
     <section id="flowchart-symbols-1">
       <h2>Lesson 2: Flowchart symbols, part 1</h2>
-      <p>A flowchart shows the steps of a program as shapes. Each shape has its own meaning, so you can follow the program at a glance.</p>
-      <ul class="symbols">
-        <li>
-          <svg viewBox="0 0 120 70" role="img" aria-label="Diamond"><polygon points="60,5 115,35 60,65 5,35"/></svg>
-          <p><strong>Decision block:</strong> asks a question with only two possible answers, true or false. This is called a Boolean decision.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 120 70" role="img" aria-label="Slanted rectangle (parallelogram)"><polygon points="28,10 115,10 92,60 5,60"/></svg>
-          <p><strong>I/O (peripheral) block:</strong> tells the hardware to do something. I/O means input/output. The hardware can be inside or outside the main chip.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 120 70" role="img" aria-label="Shape with a flat left side and a rounded right side"><path d="M20 10H70A25 25 0 0 1 70 60H20Z"/></svg>
-          <p><strong>Time delay block:</strong> pauses the program for a while before it carries on.</p>
-        </li>
-      </ul>
-      <p><strong>Everyday example:</strong> At a pedestrian crossing, "Has the button been pressed?" is a decision. Turning on the green man is an I/O action. Keeping it on for 10 seconds is a time delay.</p>
-      <p class="takeaway"><strong>Key takeaway:</strong> A diamond decides, a slanted box works with hardware, and a shape with one rounded side waits.</p>
+      <p class="lead">A flowchart shows the steps of a program as shapes. Each shape has its own meaning, so you can follow the program at a glance.</p>
+      <div class="card">
+        <ul class="symbols">
+          <li>
+            <svg viewBox="0 0 120 70" role="img" aria-label="Diamond"><polygon points="60,5 115,35 60,65 5,35"/></svg>
+            <p><strong>Decision block:</strong> asks a question with only two possible answers, true or false. This is called a Boolean decision.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" role="img" aria-label="Slanted rectangle (parallelogram)"><polygon points="28,10 115,10 92,60 5,60"/></svg>
+            <p><strong>I/O (peripheral) block:</strong> tells the hardware to do something. I/O means input/output. The hardware can be inside or outside the main chip.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" role="img" aria-label="Shape with a flat left side and a rounded right side"><path d="M20 10H70A25 25 0 0 1 70 60H20Z"/></svg>
+            <p><strong>Time delay block:</strong> pauses the program for a while before it carries on.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="card-row">
+        <div class="card">
+          <h3>Everyday example</h3>
+          <p>At a pedestrian crossing, "Has the button been pressed?" is a decision. Turning on the green man is an I/O action. Keeping it on for 10 seconds is a time delay.</p>
+        </div>
+        <div class="card takeaway">
+          <h3>Key takeaway</h3>
+          <p>A diamond decides, a slanted box works with hardware, and a shape with one rounded side waits.</p>
+        </div>
+      </div>
     </section>
 
     <section id="flowchart-symbols-2">
       <h2>Lesson 3: Flowchart symbols, part 2</h2>
-      <p>These three symbols help you store values and keep a long flowchart tidy.</p>
-      <ul class="symbols">
-        <li>
-          <svg viewBox="0 0 120 70" role="img" aria-label="Rectangle with an extra vertical line near each side"><path d="M5 10H115V60H5ZM19 10V60M101 10V60"/></svg>
-          <p><strong>Subroutine call block:</strong> runs a subroutine, which is a small named set of steps kept separately so you can use it again.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 120 70" role="img" aria-label="Circle"><circle cx="60" cy="35" r="25"/></svg>
-          <p><strong>Interconnect block:</strong> joins parts of a long flowchart, so you can split it into separate columns in the editor.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 120 70" role="img" aria-label="Plain rectangle"><path d="M5 10H115V60H5Z"/></svg>
-          <p><strong>Assignment block:</strong> gives a value to a variable. A variable is a named place where the program stores a value.</p>
-        </li>
-      </ul>
-      <p><strong>Everyday example:</strong> In a recipe, "make the sauce (see page 5)" is like a subroutine call. "Continued in the next column" is like an interconnect. "Set the number of servings to 4" is like an assignment.</p>
-      <p class="takeaway"><strong>Key takeaway:</strong> A box with double sides calls a subroutine, a circle connects, and a plain box stores a value.</p>
+      <p class="lead">These three symbols help you store values and keep a long flowchart tidy.</p>
+      <div class="card">
+        <ul class="symbols">
+          <li>
+            <svg viewBox="0 0 120 70" role="img" aria-label="Rectangle with an extra vertical line near each side"><path d="M5 10H115V60H5ZM19 10V60M101 10V60"/></svg>
+            <p><strong>Subroutine call block:</strong> runs a subroutine, which is a small named set of steps kept separately so you can use it again.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" role="img" aria-label="Circle"><circle cx="60" cy="35" r="25"/></svg>
+            <p><strong>Interconnect block:</strong> joins parts of a long flowchart, so you can split it into separate columns in the editor.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 70" role="img" aria-label="Plain rectangle"><path d="M5 10H115V60H5Z"/></svg>
+            <p><strong>Assignment block:</strong> gives a value to a variable. A variable is a named place where the program stores a value.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="card-row">
+        <div class="card">
+          <h3>Everyday example</h3>
+          <p>In a recipe, "make the sauce (see page 5)" is like a subroutine call. "Continued in the next column" is like an interconnect. "Set the number of servings to 4" is like an assignment.</p>
+        </div>
+        <div class="card takeaway">
+          <h3>Key takeaway</h3>
+          <p>A box with double sides calls a subroutine, a circle connects, and a plain box stores a value.</p>
+        </div>
+      </div>
     </section>
 
     <section id="testing-techniques">
       <h2>Lesson 4: Three testing techniques</h2>
-      <p>Testing checks that a product does what it should. There are three techniques, and the main difference is how much the tester knows about the inside of the product.</p>
-      <ul>
-        <li><strong>Black box testing:</strong> the tester does not need to know what is inside.</li>
-        <li><strong>White box testing:</strong> the tester knows everything about the inside.</li>
-        <li><strong>Grey box testing:</strong> the tester knows part of what is inside.</li>
-      </ul>
-      <p><strong>Everyday example:</strong> Imagine checking a vending machine. You could only press the buttons, open it up with the full wiring plan, or press the buttons with a few notes about how it works.</p>
-      <p class="takeaway"><strong>Key takeaway:</strong> The colour of the box tells you how much of the inside the tester can see.</p>
+      <p class="lead">Testing checks that a product does what it should. There are three techniques, and the main difference is how much the tester knows about the inside of the product.</p>
+      <div class="card">
+        <ul>
+          <li><strong>Black box testing:</strong> the tester does not need to know what is inside.</li>
+          <li><strong>White box testing:</strong> the tester knows everything about the inside.</li>
+          <li><strong>Grey box testing:</strong> the tester knows part of what is inside.</li>
+        </ul>
+      </div>
+      <div class="card-row">
+        <div class="card">
+          <h3>Everyday example</h3>
+          <p>Imagine checking a vending machine. You could only press the buttons, open it up with the full wiring plan, or press the buttons with a few notes about how it works.</p>
+        </div>
+        <div class="card takeaway">
+          <h3>Key takeaway</h3>
+          <p>The colour of the box tells you how much of the inside the tester can see.</p>
+        </div>
+      </div>
     </section>
 
     <section id="black-box">
       <h2>Lesson 5: What is black box testing?</h2>
-      <p>In black box testing, you treat the product like a sealed box. You give it inputs, then check whether you get the outputs you expect.</p>
-      <p>You do not need to know how the product is designed or built, or what its program code looks like.</p>
-      <p><strong>Everyday example:</strong> You press "2" on a TV remote and check that the TV changes to channel 2. You never open the remote.</p>
-      <p class="takeaway"><strong>Key takeaway:</strong> Black box testing compares inputs with expected outputs, without looking inside.</p>
+      <p class="lead">In black box testing, you treat the product like a sealed box. You give it inputs, then check whether you get the outputs you expect.</p>
+      <div class="card">
+        <p>You do not need to know how the product is designed or built, or what its program code looks like.</p>
+      </div>
+      <div class="card-row">
+        <div class="card">
+          <h3>Everyday example</h3>
+          <p>You press "2" on a TV remote and check that the TV changes to channel 2. You never open the remote.</p>
+        </div>
+        <div class="card takeaway">
+          <h3>Key takeaway</h3>
+          <p>Black box testing compares inputs with expected outputs, without looking inside.</p>
+        </div>
+      </div>
     </section>
 
     <section id="black-box-pros-cons">
       <h2>Lesson 6: Black box testing: good and bad points</h2>
-      <p>Black box testing is simple to carry out, but it tells you little about why something went wrong.</p>
-      <h3>Advantages</h3>
-      <ul>
-        <li>The tester does not need a technical background.</li>
-        <li>It works well for large and complex applications.</li>
-        <li>Testing can start as soon as the product has been developed.</li>
-        <li>It takes the least time and effort.</li>
-      </ul>
-      <h3>Disadvantages</h3>
-      <ul>
-        <li>Testing can be inefficient because the tester lacks technical knowledge of the product.</li>
-        <li>One fault inside can cause many wrong results, which can be confusing.</li>
-        <li>The tester cannot tell exactly where the fault is.</li>
-        <li>Some problems may be missed, because the tester cannot see the code and may not choose the right test cases. A test case is one planned check.</li>
-      </ul>
-      <p><strong>Everyday example:</strong> If your phone will not charge, you know something is wrong. Without looking further, you cannot tell if it is the cable, the plug or the battery.</p>
-      <p class="takeaway"><strong>Key takeaway:</strong> Black box testing is quick and easy. It shows that there is a fault, but not where it is.</p>
+      <p class="lead">Black box testing is simple to carry out, but it tells you little about why something went wrong.</p>
+      <div class="card-row">
+        <div class="card">
+          <h3>Advantages</h3>
+          <ul>
+            <li>The tester does not need a technical background.</li>
+            <li>It works well for large and complex applications.</li>
+            <li>Testing can start as soon as the product has been developed.</li>
+            <li>It takes the least time and effort.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>Testing can be inefficient because the tester lacks technical knowledge of the product.</li>
+            <li>One fault inside can cause many wrong results, which can be confusing.</li>
+            <li>The tester cannot tell exactly where the fault is.</li>
+            <li>Some problems may be missed, because the tester cannot see the code and may not choose the right test cases. A test case is one planned check.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-row">
+        <div class="card">
+          <h3>Everyday example</h3>
+          <p>If your phone will not charge, you know something is wrong. Without looking further, you cannot tell if it is the cable, the plug or the battery.</p>
+        </div>
+        <div class="card takeaway">
+          <h3>Key takeaway</h3>
+          <p>Black box testing is quick and easy. It shows that there is a fault, but not where it is.</p>
+        </div>
+      </div>
     </section>
 
     <section id="white-box">
       <h2>Lesson 7: What is white box testing?</h2>
-      <p>In white box testing, you can see everything inside the product, such as the program code and the circuit diagram. You still give inputs and check for the expected outputs, but you can also follow what happens in between.</p>
-      <p>It is called invasive testing because it goes inside the product. It is usually done by the developer, the person who wrote the program.</p>
-      <p><strong>Everyday example:</strong> A mechanic opens the bonnet and checks the engine parts, instead of only test-driving the car.</p>
-      <p class="takeaway"><strong>Key takeaway:</strong> White box testing looks inside the product, so it is usually done by the developer.</p>
+      <p class="lead">In white box testing, you can see everything inside the product, such as the program code and the circuit diagram. You still give inputs and check for the expected outputs, but you can also follow what happens in between.</p>
+      <div class="card">
+        <p>It is called invasive testing because it goes inside the product. It is usually done by the developer, the person who wrote the program.</p>
+      </div>
+      <div class="card-row">
+        <div class="card">
+          <h3>Everyday example</h3>
+          <p>A mechanic opens the bonnet and checks the engine parts, instead of only test-driving the car.</p>
+        </div>
+        <div class="card takeaway">
+          <h3>Key takeaway</h3>
+          <p>White box testing looks inside the product, so it is usually done by the developer.</p>
+        </div>
+      </div>
     </section>
 
     <section id="white-box-pros-cons">
       <h2>Lesson 8: White box testing: good and bad points</h2>
-      <p>White box testing is thorough, but it needs time and skilled people.</p>
-      <h3>Advantages</h3>
-      <ul>
-        <li>It finds hidden errors, which helps to improve the code.</li>
-        <li>Test cases are easy to automate, so a computer can run them for you.</li>
-        <li>It is more thorough, because it usually covers every path through the code.</li>
-        <li>The developer can test while the product is still being developed.</li>
-      </ul>
-      <h3>Disadvantages</h3>
-      <ul>
-        <li>It can be complex and expensive if a separate tester does it instead of the developer.</li>
-        <li>Developers often dislike doing it. If they do not test in enough detail, errors can reach the finished product.</li>
-        <li>It takes a lot of time for a bigger application or system.</li>
-        <li>It needs skilled people who understand the program, the system and how it was built.</li>
-      </ul>
-      <p><strong>Everyday example:</strong> Checking every wire in a house finds more problems than flicking the light switches. It also takes longer and needs an electrician.</p>
-      <p class="takeaway"><strong>Key takeaway:</strong> White box testing finds more, but costs more time and skill.</p>
+      <p class="lead">White box testing is thorough, but it needs time and skilled people.</p>
+      <div class="card-row">
+        <div class="card">
+          <h3>Advantages</h3>
+          <ul>
+            <li>It finds hidden errors, which helps to improve the code.</li>
+            <li>Test cases are easy to automate, so a computer can run them for you.</li>
+            <li>It is more thorough, because it usually covers every path through the code.</li>
+            <li>The developer can test while the product is still being developed.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>It can be complex and expensive if a separate tester does it instead of the developer.</li>
+            <li>Developers often dislike doing it. If they do not test in enough detail, errors can reach the finished product.</li>
+            <li>It takes a lot of time for a bigger application or system.</li>
+            <li>It needs skilled people who understand the program, the system and how it was built.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-row">
+        <div class="card">
+          <h3>Everyday example</h3>
+          <p>Checking every wire in a house finds more problems than flicking the light switches. It also takes longer and needs an electrician.</p>
+        </div>
+        <div class="card takeaway">
+          <h3>Key takeaway</h3>
+          <p>White box testing finds more, but costs more time and skill.</p>
+        </div>
+      </div>
     </section>
 
     <section id="grey-box">
       <h2>Lesson 9: What is grey box testing?</h2>
-      <p>Grey box testing combines the other two techniques. You test from the user's side, but you have some information about the program and how it is built.</p>
-      <p>The aim is to find non-conformance, which means places where the product does not do what it is supposed to do.</p>
-      <table>
-        <caption>How the three techniques compare</caption>
-        <thead>
-          <tr><th scope="col">Technique</th><th scope="col">Inside of the product</th><th scope="col">How it is tested</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Black box</th><td>Unknown</td><td>From the user's side</td></tr>
-          <tr><th scope="row">White box</th><td>Completely known</td><td>By the developer</td></tr>
-          <tr><th scope="row">Grey box</th><td>Partly known</td><td>From the user's side, with some access to the inside</td></tr>
-        </tbody>
-      </table>
-      <p><strong>Everyday example:</strong> You test a school app as a student would, but you also know that it stores marks in a database. So you check that a new mark still shows after you log out and back in.</p>
-      <p class="takeaway"><strong>Key takeaway:</strong> Grey box testing is done from the user's side, with some knowledge of the inside.</p>
+      <p class="lead">Grey box testing combines the other two techniques. You test from the user's side, but you have some information about the program and how it is built.</p>
+      <div class="card">
+        <p>The aim is to find non-conformance, which means places where the product does not do what it is supposed to do.</p>
+        <table>
+          <caption>How the three techniques compare</caption>
+          <thead>
+            <tr><th scope="col">Technique</th><th scope="col">Inside of the product</th><th scope="col">How it is tested</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Black box</th><td>Unknown</td><td>From the user's side</td></tr>
+            <tr><th scope="row">White box</th><td>Completely known</td><td>By the developer</td></tr>
+            <tr><th scope="row">Grey box</th><td>Partly known</td><td>From the user's side, with some access to the inside</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-row">
+        <div class="card">
+          <h3>Everyday example</h3>
+          <p>You test a school app as a student would, but you also know that it stores marks in a database. So you check that a new mark still shows after you log out and back in.</p>
+        </div>
+        <div class="card takeaway">
+          <h3>Key takeaway</h3>
+          <p>Grey box testing is done from the user's side, with some knowledge of the inside.</p>
+        </div>
+      </div>
     </section>
 
     <section id="grey-box-pros-cons">
       <h2>Lesson 10: Grey box testing: good and bad points</h2>
-      <p>Grey box testing is a middle choice. It shares strengths with both of the other techniques, but it cannot show you everything.</p>
-      <h3>Advantages</h3>
-      <ul>
-        <li>It has the benefits of both black box and white box testing.</li>
-        <li>It is non-invasive, so you do not need to go deep inside the product.</li>
-        <li>It is known to be unbiased. The tester has only limited knowledge, so they do not think like the developer.</li>
-      </ul>
-      <h3>Disadvantages</h3>
-      <ul>
-        <li>It is less detailed than white box testing, so finding the location of a fault is harder.</li>
-        <li>In a distributed system, where several connected devices or computers work together, it is difficult to link a fault to its real cause.</li>
-        <li>Test cases can be difficult to design.</li>
-      </ul>
-      <p><strong>Everyday example:</strong> A friend checks your essay using only the question and your outline. They bring fresh eyes, but may not know why a paragraph went wrong.</p>
-      <p class="takeaway"><strong>Key takeaway:</strong> Grey box testing gives a balanced, fresh view, but with less detail than white box testing.</p>
+      <p class="lead">Grey box testing is a middle choice. It shares strengths with both of the other techniques, but it cannot show you everything.</p>
+      <div class="card-row">
+        <div class="card">
+          <h3>Advantages</h3>
+          <ul>
+            <li>It has the benefits of both black box and white box testing.</li>
+            <li>It is non-invasive, so you do not need to go deep inside the product.</li>
+            <li>It is known to be unbiased. The tester has only limited knowledge, so they do not think like the developer.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>It is less detailed than white box testing, so finding the location of a fault is harder.</li>
+            <li>In a distributed system, where several connected devices or computers work together, it is difficult to link a fault to its real cause.</li>
+            <li>Test cases can be difficult to design.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-row">
+        <div class="card">
+          <h3>Everyday example</h3>
+          <p>A friend checks your essay using only the question and your outline. They bring fresh eyes, but may not know why a paragraph went wrong.</p>
+        </div>
+        <div class="card takeaway">
+          <h3>Key takeaway</h3>
+          <p>Grey box testing gives a balanced, fresh view, but with less detail than white box testing.</p>
+        </div>
+      </div>
     </section>
 
     <section id="battery-life">
       <h2>Lesson 11: Battery life calculation</h2>
-      <p>Many small devices save power by sleeping most of the time and waking up only to send data. To find the battery life, first work out the average current, then divide the battery capacity by it.</p>
-      <h3>The problem</h3>
-      <p>Ali's device uses a 5000 mAh battery and sends data once every 50 seconds. It uses 100 mA for 0.5 seconds while sending. It sleeps for the rest of the 50 seconds, using 100 µA. What is the theoretical battery life in seconds?</p>
-      <h3>Work it out</h3>
-      <ol>
-        <li><strong>Use the same units.</strong> 100 µA = 0.1 mA.</li>
-        <li><strong>Find the sleep time.</strong> The 0.5 seconds of sending is part of the 50 seconds, so the sleep time is 50 − 0.5 = 49.5 seconds.</li>
-        <li><strong>Find the charge used in one cycle.</strong> Charge is current × time.<br>Sending: 100 × 0.5 = 50 mA·s<br>Sleeping: 0.1 × 49.5 = 4.95 mA·s<br>Total: 54.95 mA·s</li>
-        <li><strong>Find the average current.</strong> 54.95 ÷ 50 = 1.099 mA.</li>
-        <li><strong>Change the battery capacity to seconds.</strong> One hour is 3600 seconds, so 5000 × 3600 = 18,000,000 mA·s.</li>
-        <li><strong>Divide.</strong> 18,000,000 ÷ 1.099 = <strong>16,378,525.9 seconds</strong>, or about 190 days.</li>
-      </ol>
-      <p>This is a theoretical answer. A real battery usually lasts for less time, because it also loses some charge by itself.</p>
-      <p><strong>Everyday example:</strong> Your phone lasts longer when the screen is off most of the day. Short bursts of use matter less when the rest of the time uses very little power.</p>
-      <p class="takeaway"><strong>Key takeaway:</strong> Battery life = battery capacity ÷ average current. Make sure that the units match.</p>
+      <p class="lead">Many small devices save power by sleeping most of the time and waking up only to send data. To find the battery life, first work out the average current, then divide the battery capacity by it.</p>
+      <div class="card">
+        <h3>The problem</h3>
+        <p>Ali's device uses a 5000 mAh battery and sends data once every 50 seconds. It uses 100 mA for 0.5 seconds while sending. It sleeps for the rest of the 50 seconds, using 100 µA. What is the theoretical battery life in seconds?</p>
+        <h3>Work it out</h3>
+        <ol>
+          <li><strong>Use the same units.</strong> 100 µA = 0.1 mA.</li>
+          <li><strong>Find the sleep time.</strong> The 0.5 seconds of sending is part of the 50 seconds, so the sleep time is 50 − 0.5 = 49.5 seconds.</li>
+          <li><strong>Find the charge used in one cycle.</strong> Charge is current × time.<br>Sending: 100 × 0.5 = 50 mA·s<br>Sleeping: 0.1 × 49.5 = 4.95 mA·s<br>Total: 54.95 mA·s</li>
+          <li><strong>Find the average current.</strong> 54.95 ÷ 50 = 1.099 mA.</li>
+          <li><strong>Change the battery capacity to seconds.</strong> One hour is 3600 seconds, so 5000 × 3600 = 18,000,000 mA·s.</li>
+          <li><strong>Divide.</strong> 18,000,000 ÷ 1.099 = <strong>16,378,525.9 seconds</strong>, or about 190 days.</li>
+        </ol>
+        <p>This is a theoretical answer. A real battery usually lasts for less time, because it also loses some charge by itself.</p>
+      </div>
+      <div class="card-row">
+        <div class="card">
+          <h3>Everyday example</h3>
+          <p>Your phone lasts longer when the screen is off most of the day. Short bursts of use matter less when the rest of the time uses very little power.</p>
+        </div>
+        <div class="card takeaway">
+          <h3>Key takeaway</h3>
+          <p>Battery life = battery capacity ÷ average current. Make sure that the units match.</p>
+        </div>
+      </div>
     </section>
 
     <section id="recap">
       <h2>Recap</h2>
-      <p>Here are the main ideas from every lesson. Try to explain each one in your own words. If you get stuck, go back to that lesson. When you are ready, take the final quiz.</p>
-      <ul>
-        <li><a href="#interface-protocols">Interface protocols</a>: no shared clock means UART, two lines means I2C, and four lines means SPI.</li>
-        <li><a href="#flowchart-symbols-1">Flowchart symbols, part 1</a>: a diamond decides, a slanted box works with hardware, and a shape with one rounded side waits.</li>
-        <li><a href="#flowchart-symbols-2">Flowchart symbols, part 2</a>: a box with double sides calls a subroutine, a circle connects, and a plain box stores a value.</li>
-        <li><a href="#testing-techniques">Testing techniques</a>: the colour of the box tells you how much of the inside the tester can see.</li>
-        <li><a href="#black-box">Black box testing</a>: compares inputs with expected outputs, without looking inside. It is <a href="#black-box-pros-cons">quick and easy, but does not show where a fault is</a>.</li>
-        <li><a href="#white-box">White box testing</a>: looks inside the product and is usually done by the developer. It <a href="#white-box-pros-cons">finds more, but costs more time and skill</a>.</li>
-        <li><a href="#grey-box">Grey box testing</a>: is done from the user's side, with some knowledge of the inside. It gives <a href="#grey-box-pros-cons">a balanced view, but with less detail</a>.</li>
-        <li><a href="#battery-life">Battery life</a>: battery capacity ÷ average current, with matching units.</li>
-      </ul>
+      <p class="lead">Here are the main ideas from every lesson. Try to explain each one in your own words. If you get stuck, go back to that lesson. When you are ready, take the final quiz.</p>
+      <div class="card">
+        <ul>
+          <li><a href="#interface-protocols">Interface protocols</a>: no shared clock means UART, two lines means I2C, and four lines means SPI.</li>
+          <li><a href="#flowchart-symbols-1">Flowchart symbols, part 1</a>: a diamond decides, a slanted box works with hardware, and a shape with one rounded side waits.</li>
+          <li><a href="#flowchart-symbols-2">Flowchart symbols, part 2</a>: a box with double sides calls a subroutine, a circle connects, and a plain box stores a value.</li>
+          <li><a href="#testing-techniques">Testing techniques</a>: the colour of the box tells you how much of the inside the tester can see.</li>
+          <li><a href="#black-box">Black box testing</a>: compares inputs with expected outputs, without looking inside. It is <a href="#black-box-pros-cons">quick and easy, but does not show where a fault is</a>.</li>
+          <li><a href="#white-box">White box testing</a>: looks inside the product and is usually done by the developer. It <a href="#white-box-pros-cons">finds more, but costs more time and skill</a>.</li>
+          <li><a href="#grey-box">Grey box testing</a>: is done from the user's side, with some knowledge of the inside. It gives <a href="#grey-box-pros-cons">a balanced view, but with less detail</a>.</li>
+          <li><a href="#battery-life">Battery life</a>: battery capacity ÷ average current, with matching units.</li>
+        </ul>
+      </div>
     </section>
 
     <section id="quiz">
       <h2>Final quiz</h2>
-      <p>Answer all five questions, then choose "Check my answers". Your score is not saved or sent to anyone, and you can try as many times as you like.</p>
+      <p class="lead">Answer all five questions, then choose "Check my answers". Your score is not saved or sent to anyone, and you can try as many times as you like.</p>
+      <p id="quiz-score" tabindex="-1" hidden></p>
       <form id="quiz-form" autocomplete="off">
         <fieldset data-answer="c">
           <legend>1. A sensor is connected to a chip with only two bus lines, SDA and SCL, each with a pull-up resistor. Which protocol is it using?</legend>
-          <label><input type="radio" name="question-1" value="a"> UART</label>
-          <label><input type="radio" name="question-1" value="b"> SPI</label>
-          <label><input type="radio" name="question-1" value="c"> I2C</label>
+          <label><input type="radio" name="question-1" value="a"> <span>UART</span></label>
+          <label><input type="radio" name="question-1" value="b"> <span>SPI</span></label>
+          <label><input type="radio" name="question-1" value="c"> <span>I2C</span></label>
           <p class="feedback" hidden><strong class="result"></strong> I2C uses only two bus lines: SDA for data and SCL for the clock. SPI uses four lines, and UART has no shared clock. <a href="#interface-protocols">Go back to Lesson 1</a></p>
         </fieldset>
         <fieldset data-answer="a">
           <legend>2. Your program must check, "Is the temperature above 30 °C?" Which flowchart symbol should you use?</legend>
-          <label><input type="radio" name="question-2" value="a"> Diamond (decision block)</label>
-          <label><input type="radio" name="question-2" value="b"> Slanted rectangle (I/O block)</label>
-          <label><input type="radio" name="question-2" value="c"> Plain rectangle (assignment block)</label>
+          <label><input type="radio" name="question-2" value="a"> <span>Diamond (decision block)</span></label>
+          <label><input type="radio" name="question-2" value="b"> <span>Slanted rectangle (I/O block)</span></label>
+          <label><input type="radio" name="question-2" value="c"> <span>Plain rectangle (assignment block)</span></label>
           <p class="feedback" hidden><strong class="result"></strong> The question has only two possible answers, true or false, so it needs a decision block. An I/O block works with hardware, and an assignment block gives a value to a variable. <a href="#flowchart-symbols-1">Go back to Lesson 2</a></p>
         </fieldset>
         <fieldset data-answer="b">
           <legend>3. Mei tests an app by entering inputs and checking the outputs. She knows nothing about its code. Which technique is she using?</legend>
-          <label><input type="radio" name="question-3" value="a"> White box testing</label>
-          <label><input type="radio" name="question-3" value="b"> Black box testing</label>
-          <label><input type="radio" name="question-3" value="c"> Grey box testing</label>
+          <label><input type="radio" name="question-3" value="a"> <span>White box testing</span></label>
+          <label><input type="radio" name="question-3" value="b"> <span>Black box testing</span></label>
+          <label><input type="radio" name="question-3" value="c"> <span>Grey box testing</span></label>
           <p class="feedback" hidden><strong class="result"></strong> Mei compares inputs with expected outputs without looking inside, so this is black box testing. In grey box testing, she would know part of what is inside. <a href="#black-box">Go back to Lesson 5</a></p>
         </fieldset>
         <fieldset data-answer="c">
           <legend>4. Which of these is an advantage of white box testing?</legend>
-          <label><input type="radio" name="question-4" value="a"> The tester does not need a technical background</label>
-          <label><input type="radio" name="question-4" value="b"> It is quick, even for a very big system</label>
-          <label><input type="radio" name="question-4" value="c"> It usually covers every path through the code</label>
+          <label><input type="radio" name="question-4" value="a"> <span>The tester does not need a technical background</span></label>
+          <label><input type="radio" name="question-4" value="b"> <span>It is quick, even for a very big system</span></label>
+          <label><input type="radio" name="question-4" value="c"> <span>It usually covers every path through the code</span></label>
           <p class="feedback" hidden><strong class="result"></strong> White box testing is thorough because it usually covers every path through the code. However, it needs skilled people and takes a lot of time for a bigger system. <a href="#white-box-pros-cons">Go back to Lesson 8</a></p>
         </fieldset>
         <fieldset data-answer="b">
           <legend>5. A device uses an average current of 2 mA from a 1000 mAh battery. What is its theoretical battery life?</legend>
-          <label><input type="radio" name="question-5" value="a"> 2000 hours</label>
-          <label><input type="radio" name="question-5" value="b"> 500 hours</label>
-          <label><input type="radio" name="question-5" value="c"> 1002 hours</label>
+          <label><input type="radio" name="question-5" value="a"> <span>2000 hours</span></label>
+          <label><input type="radio" name="question-5" value="b"> <span>500 hours</span></label>
+          <label><input type="radio" name="question-5" value="c"> <span>1002 hours</span></label>
           <p class="feedback" hidden><strong class="result"></strong> Battery life = battery capacity ÷ average current, so 1000 mAh ÷ 2 mA = 500 hours. <a href="#battery-life">Go back to Lesson 11</a></p>
         </fieldset>
-        <p id="quiz-message" role="status" tabindex="-1"></p>
+        <p id="quiz-message" role="status"></p>
         <button type="submit" id="check-button" hidden>Check my answers</button>
         <button type="reset" id="try-again-button" hidden>Try again</button>
       </form>
