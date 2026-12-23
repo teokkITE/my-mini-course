@@ -7,9 +7,16 @@
 
 ## Project Structure
 
-The repository is nearly empty for now. Update this list as files are added.
+Update this list as files are added.
 
-- `CLAUDE.md`: this file, at the top level
+All files are at the top level.
+
+- `index.html`: the page and all lesson text
+- `styles.css`: layout and the colours for both themes
+- `script.js`: theme button and switching between sections
+- `CLAUDE.md`: this file
+
+The slide deck is not kept in the repository.
 
 ## Key Requirements
 
@@ -18,19 +25,19 @@ The repository is nearly empty for now. Update this list as files are added.
 
 ## Feature Plan
 
-A mini-course for ITE students, built once from one set of 3-5 slides. The goal is for students to understand a concept and explain it in their own words. Visitors do not upload files.
+A mini-course for ITE students, built once from one set of slides. The goal is for students to understand a concept and explain it in their own words. Visitors do not upload files.
 
 ### Site structure
 
-One long scrolling page, in this order:
+One page that shows one section at a time, switched with JavaScript, in this order:
 
-1. Header: course title, lesson links, light/dark button
+1. Header: course title, lessons menu, light/dark button
 2. Introduction: what students will learn
-3. Lessons: about one per slide, each with a plain explanation, an everyday example, and a key takeaway
+3. Lessons: one per content slide, each with a plain explanation, an everyday example, and a key takeaway
 4. Recap: all key takeaways together
 5. Final quiz: about 5 multiple-choice questions, with a score, explanations, and "Try again"
 
-Students scroll from top to bottom, or use the header links to jump to any section. Nothing is locked. There are no quizzes between lessons.
+Students use the Previous and Next links, or the lessons menu to jump to any section. Nothing is locked. There are no quizzes between lessons.
 
 ### Phases
 

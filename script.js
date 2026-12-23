@@ -1,0 +1,91 @@
+// --- Light and dark theme ---
+// The page starts light. A student's own choice is remembered in their browser.
+const themeButton = document.getElementById("theme-button");
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === "dark" ? "Use light theme" : "Use dark theme";
+}
+
+function readSavedTheme() {
+  // Some browsers block saved data in private mode, so fall back to light.
+  try {
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
+themeButton.addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(theme);
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {
+    // The theme still changes; it just won't be remembered.
+  }
+});
+
+setTheme(readSavedTheme());
+themeButton.hidden = false;
+
+// --- Showing one section at a time ---
+// The part of the address after "#" says which section to show, so the
+// browser's Back button and links to a single lesson both work.
+const sections = [...document.querySelectorAll("main > section")];
+const menu = document.getElementById("menu");
+const menuLinks = menu.querySelectorAll("a");
+const previousLink = document.getElementById("previous");
+const nextLink = document.getElementById("next");
+
+function headingOf(section) {
+  return section.querySelector("h2");
+}
+
+function updatePagerLink(link, section, label) {
+  link.hidden = !section;
+  if (section) {
+    link.href = `#${section.id}`;
+    link.textContent = `${label}: ${headingOf(section).textContent}`;
+  }
+}
+
+function showCurrentSection() {
+  const id = location.hash.slice(1);
+  // An empty or unknown address shows the first section.
+  const index = Math.max(0, sections.findIndex((section) => section.id === id));
+  const current = sections[index];
+
+  sections.forEach((section) => {
+    section.hidden = section !== current;
+  });
+  menuLinks.forEach((link) => {
+    if (link.hash === `#${current.id}`) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+  updatePagerLink(previousLink, sections[index - 1], "Previous");
+  updatePagerLink(nextLink, sections[index + 1], "Next");
+}
+
+window.addEventListener("hashchange", () => {
+  showCurrentSection();
+  menu.open = false;
+  window.scrollTo(0, 0);
+  // Move keyboard and screen reader users to the new section's heading.
+  const heading = headingOf(sections.find((section) => !section.hidden));
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+});
+
+// Choosing the section already on screen should still close the menu.
+menu.addEventListener("click", (event) => {
+  if (event.target.closest("a")) {
+    menu.open = false;
+  }
+});
+
+showCurrentSection();
+document.getElementById("pager").hidden = false;
