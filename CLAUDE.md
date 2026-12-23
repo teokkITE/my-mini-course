@@ -13,7 +13,7 @@ All files are at the top level.
 
 - `index.html`: the page and all lesson text
 - `styles.css`: layout and the colours for both themes
-- `script.js`: theme button and switching between sections
+- `script.js`: theme button, switching between sections, and the quiz
 - `CLAUDE.md`: this file
 
 The slide deck is not kept in the repository.

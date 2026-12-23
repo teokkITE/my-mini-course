@@ -28,6 +28,7 @@
           <li><a href="#grey-box-pros-cons">Lesson 10: Grey box: good and bad points</a></li>
           <li><a href="#battery-life">Lesson 11: Battery life calculation</a></li>
           <li><a href="#recap">Recap</a></li>
+          <li><a href="#quiz">Final quiz</a></li>
         </ul>
       </nav>
     </details>
@@ -229,7 +230,7 @@
 
     <section id="recap">
       <h2>Recap</h2>
-      <p>Here are the main ideas from every lesson. Try to explain each one in your own words. If you get stuck, go back to that lesson.</p>
+      <p>Here are the main ideas from every lesson. Try to explain each one in your own words. If you get stuck, go back to that lesson. When you are ready, take the final quiz.</p>
       <ul>
         <li><a href="#interface-protocols">Interface protocols</a>: no shared clock means UART, two lines means I2C, and four lines means SPI.</li>
         <li><a href="#flowchart-symbols-1">Flowchart symbols, part 1</a>: a diamond decides, a slanted box works with hardware, and a shape with one rounded side waits.</li>
@@ -240,6 +241,51 @@
         <li><a href="#grey-box">Grey box testing</a>: is done from the user's side, with some knowledge of the inside. It gives <a href="#grey-box-pros-cons">a balanced view, but with less detail</a>.</li>
         <li><a href="#battery-life">Battery life</a>: battery capacity ÷ average current, with matching units.</li>
       </ul>
+    </section>
+
+    <section id="quiz">
+      <h2>Final quiz</h2>
+      <p>Answer all five questions, then choose "Check my answers". Your score is not saved or sent to anyone, and you can try as many times as you like.</p>
+      <form id="quiz-form" autocomplete="off">
+        <fieldset data-answer="c">
+          <legend>1. A sensor is connected to a chip with only two bus lines, SDA and SCL, each with a pull-up resistor. Which protocol is it using?</legend>
+          <label><input type="radio" name="question-1" value="a"> UART</label>
+          <label><input type="radio" name="question-1" value="b"> SPI</label>
+          <label><input type="radio" name="question-1" value="c"> I2C</label>
+          <p class="feedback" hidden><strong class="result"></strong> I2C uses only two bus lines: SDA for data and SCL for the clock. SPI uses four lines, and UART has no shared clock. <a href="#interface-protocols">Go back to Lesson 1</a></p>
+        </fieldset>
+        <fieldset data-answer="a">
+          <legend>2. Your program must check, "Is the temperature above 30 °C?" Which flowchart symbol should you use?</legend>
+          <label><input type="radio" name="question-2" value="a"> Diamond (decision block)</label>
+          <label><input type="radio" name="question-2" value="b"> Slanted rectangle (I/O block)</label>
+          <label><input type="radio" name="question-2" value="c"> Plain rectangle (assignment block)</label>
+          <p class="feedback" hidden><strong class="result"></strong> The question has only two possible answers, true or false, so it needs a decision block. An I/O block works with hardware, and an assignment block gives a value to a variable. <a href="#flowchart-symbols-1">Go back to Lesson 2</a></p>
+        </fieldset>
+        <fieldset data-answer="b">
+          <legend>3. Mei tests an app by entering inputs and checking the outputs. She knows nothing about its code. Which technique is she using?</legend>
+          <label><input type="radio" name="question-3" value="a"> White box testing</label>
+          <label><input type="radio" name="question-3" value="b"> Black box testing</label>
+          <label><input type="radio" name="question-3" value="c"> Grey box testing</label>
+          <p class="feedback" hidden><strong class="result"></strong> Mei compares inputs with expected outputs without looking inside, so this is black box testing. In grey box testing, she would know part of what is inside. <a href="#black-box">Go back to Lesson 5</a></p>
+        </fieldset>
+        <fieldset data-answer="c">
+          <legend>4. Which of these is an advantage of white box testing?</legend>
+          <label><input type="radio" name="question-4" value="a"> The tester does not need a technical background</label>
+          <label><input type="radio" name="question-4" value="b"> It is quick, even for a very big system</label>
+          <label><input type="radio" name="question-4" value="c"> It usually covers every path through the code</label>
+          <p class="feedback" hidden><strong class="result"></strong> White box testing is thorough because it usually covers every path through the code. However, it needs skilled people and takes a lot of time for a bigger system. <a href="#white-box-pros-cons">Go back to Lesson 8</a></p>
+        </fieldset>
+        <fieldset data-answer="b">
+          <legend>5. A device uses an average current of 2 mA from a 1000 mAh battery. What is its theoretical battery life?</legend>
+          <label><input type="radio" name="question-5" value="a"> 2000 hours</label>
+          <label><input type="radio" name="question-5" value="b"> 500 hours</label>
+          <label><input type="radio" name="question-5" value="c"> 1002 hours</label>
+          <p class="feedback" hidden><strong class="result"></strong> Battery life = battery capacity ÷ average current, so 1000 mAh ÷ 2 mA = 500 hours. <a href="#battery-life">Go back to Lesson 11</a></p>
+        </fieldset>
+        <p id="quiz-message" role="status" tabindex="-1"></p>
+        <button type="submit" id="check-button" hidden>Check my answers</button>
+        <button type="reset" id="try-again-button" hidden>Try again</button>
+      </form>
     </section>
   </main>
 

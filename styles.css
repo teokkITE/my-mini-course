@@ -100,6 +100,22 @@ td {
   text-align: right;
 }
 
+fieldset {
+  min-width: 0;
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+}
+
+legend {
+  font-weight: bold;
+}
+
+fieldset label {
+  display: block;
+  padding: 0.5rem 0;
+}
+
 /* Tablet and wider: put each flowchart symbol beside its description. */
 @media (min-width: 600px) {
   .symbols li {

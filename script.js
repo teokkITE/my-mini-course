@@ -89,3 +89,60 @@ menu.addEventListener("click", (event) => {
 
 showCurrentSection();
 document.getElementById("pager").hidden = false;
+
+// --- Final quiz ---
+// Each question's correct answer is in its "data-answer" in index.html.
+// Nothing is saved or sent: the score only exists on the page.
+const quizForm = document.getElementById("quiz-form");
+const questions = [...quizForm.querySelectorAll("fieldset")];
+const quizMessage = document.getElementById("quiz-message");
+const checkButton = document.getElementById("check-button");
+const tryAgainButton = document.getElementById("try-again-button");
+
+function chosenAnswer(question) {
+  return question.querySelector("input:checked")?.value;
+}
+
+function showQuizAsMarked(marked) {
+  questions.forEach((question) => {
+    question.querySelector(".feedback").hidden = !marked;
+    question.querySelectorAll("input").forEach((input) => {
+      input.disabled = marked;
+    });
+  });
+  checkButton.hidden = marked;
+  tryAgainButton.hidden = !marked;
+}
+
+quizForm.addEventListener("submit", (event) => {
+  // Stop the browser from trying to send the form and reloading the page.
+  event.preventDefault();
+
+  const unanswered = questions.filter((question) => !chosenAnswer(question));
+  if (unanswered.length > 0) {
+    const numbers = unanswered.map((question) => questions.indexOf(question) + 1);
+    quizMessage.textContent = `Please answer every question first. Still to do: ${numbers.join(", ")}.`;
+    return;
+  }
+
+  let score = 0;
+  questions.forEach((question) => {
+    const correct = chosenAnswer(question) === question.dataset.answer;
+    if (correct) {
+      score += 1;
+    }
+    question.querySelector(".result").textContent = correct ? "Correct." : "Not quite.";
+  });
+  showQuizAsMarked(true);
+  quizMessage.textContent = `You scored ${score} out of ${questions.length}. Read the explanation under each question.`;
+  quizMessage.focus();
+});
+
+// The browser clears the chosen answers itself when the form is reset.
+quizForm.addEventListener("reset", () => {
+  showQuizAsMarked(false);
+  quizMessage.textContent = "";
+  questions[0].querySelector("input").focus();
+});
+
+checkButton.hidden = false;
